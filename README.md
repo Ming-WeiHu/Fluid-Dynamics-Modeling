@@ -47,11 +47,48 @@ Outputs `rock_feature_importance.png` in the working directory.
 ## Dependencies
 
 ```
-pandas numpy matplotlib scikit-learn lightgbm tabpfn optuna tqdm
+pandas numpy matplotlib scikit-learn lightgbm tabpfn optuna tqdm joblib
 ```
 
 Install via:
 
 ```bash
-pip install pandas numpy matplotlib scikit-learn lightgbm tabpfn optuna tqdm
+pip install pandas numpy matplotlib scikit-learn lightgbm tabpfn optuna tqdm joblib
 ```
+
+---
+
+## Suspension state predictor
+
+`suspension_predictor.py` wraps the trained model and lets you predict suspension
+state from physical parameters — no retraining needed after the first run.
+
+### CLI
+
+```bash
+python suspension_predictor.py
+```
+
+Prompts for volume, speed, angle, mm offset, mm stroke, and bead type, then prints
+the predicted class with a confidence bar for each class.
+
+### Import
+
+```python
+from suspension_predictor import predict
+
+result = predict(
+    volume_mL=50,
+    speed=10,
+    angle1_deg=7.5,
+    mm_offset=0,
+    mm_stroke=20,
+    bead_type="Microcarriers",  # or "Polystyrene"
+)
+# {"class": "partially_suspended", "confidence": 0.71, "probabilities": {...}}
+```
+
+### Caching
+
+On first run the model trains from scratch (~1 min) and saves to
+`rock_model.joblib`. Subsequent runs load instantly. Delete the file to retrain.
