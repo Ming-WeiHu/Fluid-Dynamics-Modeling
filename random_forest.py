@@ -13,7 +13,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 
 
-DATA_PATH = r"C:\Users\JackHu\Downloads\labels_engineered.csv"
+DATA_PATH = "labels_engineered.csv"  # place the CSV in the same directory as this script
 
 LABEL_NAMES = {
     0: "fully_suspended",
@@ -148,7 +148,7 @@ def run_rock(subset, n_trials=50):
     ax.set_title("Rock — LightGBM Feature Importances")
     ax.set_xlabel("Importance")
     plt.tight_layout()
-    out = r"C:\Users\JackHu\Downloads\rock_feature_importance.png"
+    out = "rock_feature_importance.png"
     plt.savefig(out, dpi=150)
     plt.show()
     print(f"\nFeature importance saved to {out}")
